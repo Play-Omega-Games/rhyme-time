@@ -14,7 +14,7 @@ MIRRORS = [
     "https://aleph.gutenberg.org/cache/epub/10607/pg10607.txt",
     "https://www.gutenberg.org/cache/epub/10607/pg10607.txt",
 ]
-BUILT = "2026-11-27"
+BUILT = "2026-11-26"
 ELOF = "https://headstart.gov/sites/default/files/pdf/elof-ohs-framework.pdf"
 
 STANDARDS = {
