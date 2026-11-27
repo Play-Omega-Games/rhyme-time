@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "source": "https://headstart.gov/sites/default/files/pdf/elof-ohs-framework.pdf",
+  "title": "Head Start Early Learning Outcomes Framework: Ages Birth to Five",
+  "verified": "2026-11-27",
+  "wording": "supports practice toward",
+  "note": "Goal text copied word for word from the official ELOF PDF. Not accredited, and not a replacement for any state requirement."
+ },
+ "activities": {
+  "sayItTogether": "Saying the rhyme together, with its actions, for babies and toddlers",
+  "fillInRhyme": "The fill-in-the-rhyme game: the grown-up pauses and the child says the rhyming word",
+  "countAlong": "Counting along on fingers in a counting rhyme"
+ },
+ "codes": {
+  "IT-LC 9": {
+   "framework": "Head Start ELOF",
+   "domain": "Language and Communication (infant/toddler)",
+   "text": "Child attends to, repeats, and uses some rhymes, phrases, or refrains from stories or songs.",
+   "band": "birth to 36 months",
+   "activity": "sayItTogether",
+   "ages": [
+    "0",
+    "1"
+   ]
+  },
+  "P-LIT 1": {
+   "framework": "Head Start ELOF",
+   "domain": "Literacy (preschool)",
+   "text": "Child demonstrates awareness that spoken language is composed of smaller segments of sound.",
+   "band": "36 to 60 months",
+   "activity": "fillInRhyme",
+   "ages": [
+    "3"
+   ]
+  },
+  "P-MATH 1": {
+   "framework": "Head Start ELOF",
+   "domain": "Mathematics Development (preschool)",
+   "text": "Child knows number names and the count sequence.",
+   "band": "36 to 60 months",
+   "activity": "countAlong",
+   "ages": [
+    "3"
+   ]
+  }
+ }
+}
