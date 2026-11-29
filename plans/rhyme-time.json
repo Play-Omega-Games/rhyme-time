@@ -28,11 +28,13 @@
   },
   "excluded": [
    {
+    "id": "rmg-083",
     "number": 83,
     "title": "Master I Have",
     "reason": "A nonsense line in it sounds like a racial slur when read aloud."
    },
    {
+    "id": "rmg-268",
     "number": 268,
     "title": "Taffy",
     "reason": "It is built on an old insult about Welsh people and ends with violence."

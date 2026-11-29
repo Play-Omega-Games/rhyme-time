@@ -8,6 +8,7 @@ Rhyme plan for the 🐥 Rhyme Time Grok Bot template by Omega Games, part of the
 curl -sO https://raw.githubusercontent.com/Play-Omega-Games/rhyme-time/main/plans/rhyme-time.json
 python3 scripts/build.py --fetch
 python3 tests/test_plan.py
+python3 tests/test_skills.py   # needs the skills/ folder beside the plan; skips without it
 python3 scripts/check_links.py
 python3 scripts/check_standards.py
 ```
@@ -19,7 +20,7 @@ A bot loads `plans/rhyme-time.json` and `plans/standards.json` from `https://raw
 `meta`, `orders`, `learn_by_heart` and `rhymes`.
 
 - `rhymes` (303): `id`, `number` (position in the 1916 book), `title`, `kind` (act, bounce, fingers, clap, count, riddle, lullaby, sounds, circle, twister, say), `words`, `minutes`, `text`, `action` (what to do together, written by Omega Games), `answer` (riddles only; the title gives the answer away, so the bot never shows a riddle's title first), `rhyme_pairs` (pairs of line-ending words that rhyme, used for the fill-in-the-rhyme game), `content` and `standards`.
-- `content`: `severity` (none, low, medium, high), `note` (a short note for grown-ups, shown before medium and high rhymes) and, for high rhymes, `skip_summary`. Two rhymes of the book's 305 are left out entirely and listed in `meta.excluded` with the reason.
+- `content`: `severity` (none, low, medium, high), `note` (a short note for grown-ups, shown before medium and high rhymes) and, for high rhymes, `skip_summary`. Two rhymes of the book's 305 are left out entirely and listed in `meta.excluded` with their id, number, title and the reason.
 - `orders`: `favorites_first` (61 best-loved rhymes, then the book's order) and `book`.
 - `learn_by_heart`: for each order, two rhymes in every seven to learn by heart (the two shortest that are not riddles and carry no note).
 - `standards`: the activity that supports practice toward each Head Start Early Learning Outcomes Framework goal (`framework`, `code`, `band`, `activity`, `wording`, `source`, `verified`, `ages`). Goal text is in `plans/standards.json`. Not accredited, and not a replacement for any state requirement.

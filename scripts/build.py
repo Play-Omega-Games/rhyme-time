@@ -118,7 +118,7 @@ def build():
     rhymes, excluded = [], []
     for n, (t, b) in enumerate(zip(titles, blocks), start=1):
         if n in C.NO:
-            excluded.append({"number": n, "title": t, "reason": C.NO[n]}); continue
+            excluded.append({"id": "rmg-%03d" % n, "number": n, "title": t, "reason": C.NO[n]}); continue
         play, action = acts[n]
         answer = None
         if play == "riddle":

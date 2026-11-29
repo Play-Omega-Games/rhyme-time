@@ -11,15 +11,25 @@ SCEN = {
     "notes-riddle": dict(band="0", order="book", per_day=2, hardest="read_after_note", start="2026-11-30", days=3, time="7:00 PM", position=52),
     "high-read": dict(band="3", order="book", per_day=1, hardest="read_after_note", start="2026-11-30", days=1, time="3:30 PM", position=8),
     "older-skip": dict(band="3", order="book", per_day=2, hardest="skip", start="2026-11-30", days=3, time="10:00 AM", position=6),
+    # setup finished Sat Nov 28 at 11:40 PM ET, after the 8:00 AM rhyme time: the first rhyme goes now, the next tomorrow
+    "setup-late": dict(band="1", order="favorites_first", per_day=1, hardest="skip", start="2026-11-28", days=3, time="8:00 AM", setup_late="11:40 PM"),
 }[scen]
 prof = dict(age_band=SCEN["band"], order=SCEN["order"], per_day=SCEN["per_day"], hardest=SCEN["hardest"],
             time=SCEN["time"], tz="America/New_York", start=SCEN["start"], days="every",
-            position=SCEN.get("position", 0), heard=[], skipped=[], by_heart=[], favorites=[], standards={},
+            position=SCEN.get("position", 0), heard=[], skipped=[], by_heart=[], standards={},
             streak=0, best_streak=0, last_delivered=None, paused=False)
 seq = plan["orders"][prof["order"]]
 learn = set(plan["learn_by_heart"][prof["order"]])
 out = []
 def say(s=""): out.append(s)
+
+def skip_line(rs):
+    """One line for one skipped rhyme; one combined message for two or more in a row (daily skill, Skipping)."""
+    if len(rs) == 1:
+        return "Today's planned rhyme, %s, is one your settings skip. Here's what it's about: %s" % (rs[0]["title"], rs[0]["content"]["skip_summary"])
+    names = ", ".join(r["title"] for r in rs[:-1]) + " and " + rs[-1]["title"]
+    return "Today's planned rhymes, %s, are ones your settings skip. Here's what they're about: %s" % (
+        names, " ".join("%s: %s" % (r["title"], r["content"]["skip_summary"]) for r in rs))
 
 def next_fit(day_msgs):
     while prof["position"] < len(seq):
@@ -29,7 +39,7 @@ def next_fit(day_msgs):
             prof["position"] += 1; continue
         if prof["hardest"] == "skip" and r["content"]["severity"] == "high":
             prof["skipped"].append({"id": rid, "date": today}); prof["position"] += 1
-            day_msgs.append("Today's planned rhyme, %s, is one your settings skip. Here's what it's about: %s" % (r["title"], r["content"]["skip_summary"]))
+            day_msgs.append(r)
             continue
         prof["position"] += 1
         return r
@@ -43,8 +53,13 @@ for d in range(SCEN["days"]):
         r = next_fit(msgs)
         if r: picks.append(r)
     n = d + 1
-    say("=" * 70); say("ROUTINE FIRES %s %s ET (day %d)" % (today, prof["time"], n)); say("=" * 70)
-    for m in msgs: say("[msg] " + m); say()
+    say("=" * 70)
+    if d == 0 and SCEN.get("setup_late"):
+        say("SETUP FINISHED %s %s ET, after rhyme time (%s): the first rhyme is sent now (day 1)" % (today, SCEN["setup_late"], prof["time"]))
+    else:
+        say("ROUTINE FIRES %s %s ET (day %d)" % (today, prof["time"], n))
+    say("=" * 70)
+    if msgs: say("[msg] " + skip_line(msgs)); say()
     if len(picks) == 1:
         r = picks[0]
         title = "a riddle rhyme!" if r["kind"] == "riddle" else r["title"]
@@ -93,7 +108,7 @@ for d in range(SCEN["days"]):
             if band in s["ages"]:
                 prof["standards"][s["code"]] = prof["standards"].get(s["code"], 0) + 1
     prof["streak"] += 1; prof["best_streak"] = max(prof["best_streak"], prof["streak"])
-    say("[msg] Rhymes so far: %d of 303 · Streak: %d %s" % (len(prof["heard"]), prof["streak"], "day" if prof["streak"] == 1 else "days"))
+    say("[msg] Rhymes so far: %d of 303 · Streak: %d %s" % (len(prof["heard"]), prof["streak"], "day" if prof["streak"] == 1 else "days"))  # counts today's rhyme(s)
     say("[buttons] We did it | We know it by heart | Skip today")
     say("[owner taps] We did it" + (" ; then We know it by heart" if n == 3 else ""))
     if n == 3:
@@ -105,6 +120,9 @@ for d in range(SCEN["days"]):
         nxt = R[rid]; break
     if nxt:
         say("[msg] Lovely! Next time: %s." % ("a riddle" if nxt["kind"] == "riddle" else nxt["title"]))
+    if d == 0 and SCEN.get("setup_late"):
+        say("[msg] Your next rhyme comes tomorrow at %s." % prof["time"])
+    say("[check] Next shelf: %s" % ("not mentioned (never before the 3rd rhyme day)" if n < 3 else "not mentioned (no milestone reached)"))
     say()
 out_dir.mkdir(parents=True, exist_ok=True)
 (out_dir / ("routine-3-days-%s.txt" % scen)).write_text("\n".join(out) + "\n")
