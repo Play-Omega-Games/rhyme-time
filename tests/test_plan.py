@@ -24,6 +24,8 @@ check("plan has 303 rhymes", len(rh) == 303, len(rh))
 check("ids unique", len(set(ids)) == len(ids))
 excl = {e["number"] for e in plan["meta"]["excluded"]}
 check("excluded are 83 and 268", excl == {83, 268}, excl)
+check("excluded carry their ids", [e.get("id") for e in plan["meta"]["excluded"]] == ["rmg-083", "rmg-268"], plan["meta"]["excluded"])
+check("excluded ids never in an order", not any(e["id"] in o for e in plan["meta"]["excluded"] for o in plan["orders"].values()))
 nums = {r["number"] for r in rh}
 check("plan plus excluded covers the book", nums | excl == set(range(1, 306)) and not (nums & excl))
 
